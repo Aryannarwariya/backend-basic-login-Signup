@@ -19,14 +19,9 @@ async function signup(req, res) {
     }
 
     const trimusername = username.trim();
-    if (
-      trimusername.length < 3 ||
-      trimusername.includes(" ") ||
-      password.length < 6
-    ) {
+    if (!/^[^\s]{3,}$/.test(trimusername) || password.length < 6) {
       return res.status(400).json({
-        message:
-          "Username must be at least 3 characters with no spaces, and password must be at least 6 characters",
+        message: "Invalid username or password.",
       });
     }
     const existingUser = await User.findOne({ username: trimusername });
