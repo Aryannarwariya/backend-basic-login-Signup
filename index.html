@@ -186,6 +186,17 @@
         message.textContent = "Logged out.";
       });
 
+            function setupPasswordToggle(checkboxId, passwordId) {
+        const checkbox = document.getElementById(checkboxId);
+        const passwordInput = document.getElementById(passwordId);
+
+        checkbox.addEventListener("change", function () {
+          passwordInput.type = checkbox.checked ? "text" : "password";
+        });
+      }
+
+      setupPasswordToggle("signupShowPassword", "signupPassword");
+      setupPasswordToggle("loginShowPassword", "loginPassword");
       checkSavedLogin();
     </script>
   </body>
