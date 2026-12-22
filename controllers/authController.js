@@ -19,20 +19,15 @@ async function signup(req, res) {
     }
 
     const trimusername = username.trim();
-    if (trimusername.length < 3) {
-      return res
-        .status(400)
-        .json({ message: "Username must be at least 3 characters" });
-    }
-    if (trimusername.includes(" ")) {
-      return res
-        .status(400)
-        .json({ message: "Username cannot contain spaces" });
-    }
-    if (password.length < 6) {
-      return res
-        .status(400)
-        .json({ message: "Password must be at least 6 characters" });
+    if (
+      trimusername.length < 3 ||
+      trimusername.includes(" ") ||
+      password.length < 6
+    ) {
+      return res.status(400).json({
+        message:
+          "Username must be at least 3 characters with no spaces, and password must be at least 6 characters",
+      });
     }
     const existingUser = await User.findOne({ username: trimusername });
     if (existingUser) {
