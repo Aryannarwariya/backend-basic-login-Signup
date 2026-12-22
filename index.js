@@ -1,9 +1,13 @@
+
+
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const healthRoutes = require("./routes/healthRoutes");
+const errorHandler = require("./middleware/errorHandler");
+
 
 const app = express();
 
@@ -16,6 +20,13 @@ app.get("/", function (req, res) {
 
 app.use("/", authRoutes);
 app.use("/", healthRoutes);
+
+app.use((req, res, next) => {
+  const error = new Error(`Route not found: ${req.originalUrl}`);
+  error.statusCode = 404;
+  next(error);
+});
+ app.use(errorHandler);
 
 connectDB();
 
