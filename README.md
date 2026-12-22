@@ -60,6 +60,7 @@ A simple, beginner-friendly Node.js and Express backend with MongoDB, password h
 | `POST` | `/signup` | No            | Create a new account (`username`, `password`) and return a JWT |
 | `POST` | `/login`  | No            | Log in with `username` and `password` and return a JWT |
 | `GET`  | `/me`     | Yes (Bearer)  | Verify the JWT and return the logged-in user |
+| `GET`  | `/health` | No            | Check server status and MongoDB connection state |
 
 ## Contributing
 
