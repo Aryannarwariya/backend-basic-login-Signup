@@ -12,8 +12,19 @@ async function signup(req, res) {
         .status(400)
         .json({ message: "Username and password are required" });
     }
+    if (typeof username !== "string" || typeof password !== "string") {
+      return res
+        .status(400)
+        .json({ message: "Username and password must be text" });
+    }
 
-    const existingUser = await User.findOne({ username: username });
+    const trimusername = username.trim();
+    if (!/^[^\s]{3,}$/.test(trimusername) || password.length < 6) {
+      return res.status(400).json({
+        message: "Invalid username or password.",
+      });
+    }
+    const existingUser = await User.findOne({ username: trimusername });
     if (existingUser) {
       return res.status(409).json({ message: "Username already exists" });
     }
@@ -21,7 +32,7 @@ async function signup(req, res) {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-      username: username,
+      username: trimusername,
       password: hashedPassword,
     });
 
