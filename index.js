@@ -1,13 +1,10 @@
-
-
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const healthRoutes = require("./routes/healthRoutes");
-const errorHandler = require("./middleware/errorHandler");
-
+const errorHandler = require("./middleware/errorsHandler");
 
 const app = express();
 
@@ -18,6 +15,10 @@ app.get("/", function (req, res) {
   res.sendFile(__dirname + "/index.html");
 });
 
+app.get("/favicon.ico", function (req, res) {
+  res.status(204).end();
+});
+
 app.use("/", authRoutes);
 app.use("/", healthRoutes);
 
@@ -26,7 +27,7 @@ app.use((req, res, next) => {
   error.statusCode = 404;
   next(error);
 });
- app.use(errorHandler);
+app.use(errorHandler);
 
 connectDB();
 
