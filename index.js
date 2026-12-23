@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", function (req, res) {
-  res.sendFile(__dirname + "/index.html");
+  res.json({ message: "WebOS Backend API is running" });
 });
 
 app.get("/favicon.ico", function (req, res) {
