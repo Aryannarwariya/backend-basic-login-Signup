@@ -4,6 +4,7 @@ import { fetchCurrentUser, loginUser, signupUser } from "./api/auth";
 export default function App() {
   const [loggedInUser, setLoggedInUser] = useState<string | null>(null);
   const [signupUsername, setSignupUsername] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
@@ -36,7 +37,11 @@ export default function App() {
     setMessage("");
 
     try {
-      const result = await signupUser(signupUsername, signupPassword);
+      const result = await signupUser(
+        signupUsername,
+        signupEmail,
+        signupPassword
+      );
       if (!result.ok || !result.data.token || !result.data.user) {
         setMessage(result.data.message || "Signup failed");
         return;
@@ -45,6 +50,7 @@ export default function App() {
       localStorage.setItem("token", result.data.token);
       setLoggedInUser(result.data.user.username);
       setSignupUsername("");
+      setSignupEmail("");
       setSignupPassword("");
       setMessage("Account created and logged in.");
     } catch {
@@ -103,6 +109,13 @@ export default function App() {
               required
             />
             <input
+              type="email"
+              placeholder="Email"
+              value={signupEmail}
+              onChange={(e) => setSignupEmail(e.target.value)}
+              required
+            />
+            <input
               type="password"
               placeholder="Password"
               value={signupPassword}
@@ -118,7 +131,7 @@ export default function App() {
           <form onSubmit={handleLogin}>
             <input
               type="text"
-              placeholder="Username"
+              placeholder="Username or email"
               value={loginUsername}
               onChange={(e) => setLoginUsername(e.target.value)}
               required
