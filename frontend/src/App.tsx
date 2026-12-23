@@ -8,7 +8,7 @@ export default function App() {
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [message, setMessage] = useState("");
-
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(function () {
     async function checkSavedLogin() {
       const token = localStorage.getItem("token");
@@ -109,7 +109,9 @@ export default function App() {
               onChange={(e) => setSignupPassword(e.target.value)}
               required
             />
-            <button type="submit">Signup</button>
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? "Please wait..." : "Signup"}
+            </button>
           </form>
 
           <h2>Login</h2>
@@ -128,7 +130,9 @@ export default function App() {
               onChange={(e) => setLoginPassword(e.target.value)}
               required
             />
-            <button type="submit">Login</button>
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? "Please wait..." : "Login"}
+            </button>
           </form>
         </section>
       )}
